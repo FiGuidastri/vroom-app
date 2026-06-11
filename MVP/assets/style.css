@@ -1,0 +1,413 @@
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f2f5;
+  color: #1a1d23;
+}
+
+/* ── Navbar ──────────────────────────────────────────────────────────────── */
+.navbar {
+  background: #0f172a !important;
+  border-bottom: 1px solid #1e293b;
+  padding: 0.6rem 1.25rem;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #f8fafc !important;
+  letter-spacing: -0.01em;
+}
+
+.navbar-brand .brand-dot {
+  color: #6366f1;
+}
+
+.nav-link {
+  color: #94a3b8 !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-link:hover {
+  color: #f1f5f9 !important;
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-link.active {
+  color: #f1f5f9 !important;
+  background: rgba(99,102,241,0.2);
+}
+
+/* ── Page header ─────────────────────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-header h5 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* ── Telas ───────────────────────────────────────────────────────────────── */
+.tela { display: none; }
+.tela.ativa { display: block; }
+
+/* ── Kanban ──────────────────────────────────────────────────────────────── */
+.kanban-wrapper {
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.kanban-inner {
+  display: flex;
+  gap: 1rem;
+  min-width: max-content;
+  align-items: flex-start;
+}
+
+.kanban-col {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px 10px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.col-header .col-count {
+  background: rgba(255,255,255,0.25);
+  color: inherit;
+  border-radius: 20px;
+  padding: 0.1em 0.6em;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* column accent colors */
+.col-pendente   { background: #f59e0b; color: #1c1100; }
+.col-atribuida  { background: #6366f1; color: #fff; }
+.col-andamento  { background: #10b981; color: #fff; }
+.col-concluida  { background: #64748b; color: #fff; }
+
+.kanban-body {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  min-height: 140px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* ── Card de solicitação (kanban) ────────────────────────────────────────── */
+.card-sol {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  transition: box-shadow 0.15s;
+}
+
+.card-sol:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card-sol .rota {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.card-sol .cidade-tag {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 4px;
+  padding: 0.1em 0.45em;
+  margin-top: 0.1rem;
+}
+
+.card-sol .meta {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.3rem;
+}
+
+.card-sol .obs-preview {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-motorista {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2em 0.6em;
+  border-radius: 20px;
+  margin-top: 0.4rem;
+}
+
+.chip-motorista.atribuido {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.chip-motorista.sem-motorista {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.card-sol .acoes {
+  margin-top: 0.55rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ── Botões ──────────────────────────────────────────────────────────────── */
+.btn-alocar    { background: #f59e0b; border: none; color: #1c1100; font-size: 0.75rem; font-weight: 600; border-radius: 6px; padding: 0.3rem 0.75rem; }
+.btn-iniciar   { background: #10b981; border: none; color: #fff;    font-size: 0.75rem; font-weight: 600; border-radius: 6px; padding: 0.3rem 0.75rem; flex: 1; }
+.btn-realocar  { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; font-size: 0.75rem; font-weight: 600; border-radius: 6px; padding: 0.3rem 0.75rem; flex: 1; }
+.btn-concluir  { background: #64748b; border: none; color: #fff;    font-size: 0.75rem; font-weight: 600; border-radius: 6px; padding: 0.3rem 0.75rem; width: 100%; }
+
+.btn-alocar:hover   { background: #d97706; }
+.btn-iniciar:hover  { background: #059669; }
+.btn-realocar:hover { background: #e2e8f0; }
+.btn-concluir:hover { background: #475569; }
+
+/* ── Tabela Solicitações ─────────────────────────────────────────────────── */
+.tabela-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.tabela-card table {
+  margin: 0;
+  font-size: 0.83rem;
+}
+
+.tabela-card thead th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.tabela-card tbody td {
+  padding: 0.8rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+}
+
+.tabela-card tbody tr:last-child td { border-bottom: none; }
+.tabela-card tbody tr:hover td { background: #f8fafc; }
+
+.cidade-pill {
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #64748b;
+  border-radius: 4px;
+  padding: 0.1em 0.45em;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.obs-cell {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-style: italic;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Badges de status ────────────────────────────────────────────────────── */
+.badge-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.3em 0.7em;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+.bs-pendente   { background: #fef3c7; color: #92400e; }
+.bs-atribuida  { background: #ede9fe; color: #5b21b6; }
+.bs-andamento  { background: #d1fae5; color: #065f46; }
+.bs-concluida  { background: #f1f5f9; color: #475569; }
+
+/* ── Motoristas ──────────────────────────────────────────────────────────── */
+.card-motorista {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  height: 100%;
+  transition: box-shadow 0.15s;
+}
+
+.card-motorista:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.card-motorista .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #4338ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.card-motorista .nome {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.card-motorista .sub {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.badge-disp {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25em 0.65em;
+  border-radius: 20px;
+}
+
+.badge-disp.disponivel { background: #d1fae5; color: #065f46; }
+.badge-disp.ocupado    { background: #fee2e2; color: #991b1b; }
+
+/* ── Overlay ─────────────────────────────────────────────────────────────── */
+#modalOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+#modalOverlay.aberto {
+  display: flex;
+}
+
+/* ── Modal ───────────────────────────────────────────────────────────────── */
+.modal-content {
+  background: #ffffff;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+.modal-header {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 1rem 1.25rem 0.85rem;
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.resumo-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.motorista-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.motorista-item:hover {
+  border-color: #c7d2fe;
+  background: #f5f3ff;
+}
+
+.btn-atribuir {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+}
+
+.btn-atribuir:hover { background: #4f46e5; }
+
+/* ── Vazio ───────────────────────────────────────────────────────────────── */
+.vazio {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  padding: 1.25rem 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .kanban-col { width: 82vw; }
+}
